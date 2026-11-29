@@ -170,7 +170,7 @@
     /* CONTACT FORM */
     .contact-form { display: flex; flex-direction: column; gap: 14px; }
     .form-field { display: flex; flex-direction: column; gap: 6px; }
-    .form-field label { font-family: var(--font-mono); font-size: .76rem; color: var(--slate); letter-spacing: .06em; text-transform: lowercase; }
+    .form-field label { font-family: var(--font-mono); font-size: .88rem; color: var(--slate); letter-spacing: .06em; text-transform: lowercase; }
     .form-field input,
     .form-field textarea {
       background: var(--navy-surface);
@@ -178,7 +178,8 @@
       border-radius: 7px;
       color: var(--ink);
       font-family: var(--font-body);
-      font-size: .94rem;
+      /* Keep iOS Safari from zooming the page when a field receives focus. */
+      font-size: 16px;
       padding: 12px 16px;
       outline: none;
       transition: border-color .2s ease, background .2s ease;
@@ -227,6 +228,10 @@
     .mascot-wave-arm { opacity: 0; transform-box: fill-box; transform-origin: 92% 90%; transform: rotate(55deg) scale(.7); transition: opacity .16s ease, transform .2s ease; }
     .mascot:hover .mascot-wave-arm,
     .mascot-button:focus-visible .mascot-wave-arm { opacity: 1; animation: mascot-wave .95s ease-in-out both; }
+    /* Touch screens have no hover state, so let the mascot wave when the page opens. */
+    @media (hover: none) and (pointer: coarse) {
+      .mascot-wave-arm { opacity: 1; animation: mascot-wave 1s ease-in-out .35s 2; }
+    }
     .mascot-point-arm { opacity: 0; transform-box: fill-box; transform-origin: 92% 90%; transform: translate(10px, 8px) scale(.72); transition: opacity .16s ease; }
     .mascot.is-pointing .mascot-wave-arm { opacity: 0 !important; animation: none !important; }
     .mascot.is-pointing .mascot-point-arm { opacity: 1; animation: mascot-point .32s ease-out both; }
