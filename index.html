@@ -268,24 +268,33 @@
     <div class="mascot-bubble" id="mascotBubble" role="status" aria-live="polite" data-i18n="mascot_hi">Hi! Welcome to my site.</div>
     <button class="mascot-button" id="mascotButton" type="button" aria-label="A little hello mascot" title="Hover over me to say hi" data-i18n-aria="mascot_aria" data-i18n-title="mascot_title">
       <svg viewBox="0 0 88 104" aria-hidden="true" focusable="false">
-        <ellipse cx="44" cy="98" rx="25" ry="4" fill="currentColor" opacity=".12"/>
-        <path d="M27 65 18 91q-1 4 4 4h18l4-23 4 23h18q5 0 4-4l-9-26" fill="#4f46a5" stroke="#c7c6ff" stroke-width="2.5" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="botShell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#737bff"/><stop offset="1" stop-color="#383d9a"/></linearGradient>
+          <linearGradient id="botBody" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#414a76"/><stop offset="1" stop-color="#242c4d"/></linearGradient>
+          <filter id="botGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <ellipse cx="44" cy="98" rx="25" ry="4" fill="currentColor" opacity=".14"/>
+        <path d="M29 69 19 90q-2 5 4 5h15l6-20 6 20h15q6 0 4-5L59 69" fill="url(#botShell)" stroke="#c7c6ff" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M34 77h20" stroke="#aaa7ff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
         <g class="mascot-wave-arm">
-          <path d="M27 66q-8-3-12-13l-4-13" fill="none" stroke="#c7c6ff" stroke-width="7" stroke-linecap="round"/>
-          <path d="m11 42-1-10m-3 11-3-8m8 8 1-7m-5 9q-4-3-1-7l4-5q2-3 5-1l5 6q2 3-1 5l-4 2" fill="#343b62" stroke="#c7c6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M24 67q3-5 7-6" fill="none" stroke="#aaa7ff" stroke-width="6" stroke-linecap="round"/>
+          <path d="M28 66q-8-3-12-13l-4-13" fill="none" stroke="#9da4ff" stroke-width="8" stroke-linecap="round"/>
+          <path d="m11 42-1-10m-3 11-3-8m8 8 1-7m-5 9q-4-3-1-7l4-5q2-3 5-1l5 6q2 3-1 5l-4 2" fill="#475078" stroke="#d5d7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 67q3-5 7-6" fill="none" stroke="#d5d7ff" stroke-width="6" stroke-linecap="round"/>
         </g>
         <g class="mascot-point-arm">
-          <path d="M27 66q-7-4-13-8" fill="none" stroke="#c7c6ff" stroke-width="7" stroke-linecap="round"/>
-          <path d="m14 58-9-4q-3-1-4 1t2 4l6 4-5-1q-3-1-4 2t3 4l9 3q7 2 13-5l4-3" fill="#343b62" stroke="#c7c6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M24 67q3-5 7-6" fill="none" stroke="#aaa7ff" stroke-width="6" stroke-linecap="round"/>
+          <path d="M28 66q-8-4-14-8" fill="none" stroke="#9da4ff" stroke-width="8" stroke-linecap="round"/>
+          <path d="m14 58-9-4q-3-1-4 1t2 4l6 4-5-1q-3-1-4 2t3 4l9 3q7 2 13-5l4-3" fill="#475078" stroke="#d5d7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 67q3-5 7-6" fill="none" stroke="#d5d7ff" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <path d="M25 47q0-24 19-24t19 24v21q0 12-19 12T25 68z" fill="#343b62" stroke="#c7c6ff" stroke-width="2.5"/>
-        <path d="M21 29q1-17 23-17t23 17" fill="#565de0" stroke="#c7c6ff" stroke-width="2.5" stroke-linecap="round"/>
-        <rect x="27" y="38" width="34" height="20" rx="8" fill="#10162a" stroke="#aaa7ff" stroke-width="2"/>
-        <circle cx="37" cy="48" r="2.5" fill="#72f2d0"/><circle cx="51" cy="48" r="2.5" fill="#72f2d0"/>
+        <path d="M24 48q0-24 20-24t20 24v18q0 13-20 13T24 66z" fill="url(#botBody)" stroke="#d5d7ff" stroke-width="2.5"/>
+        <path d="M21 30q0-18 23-18t23 18v5H21z" fill="url(#botShell)" stroke="#d5d7ff" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M26 27q3-10 18-10t18 10" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".28"/>
+        <rect x="27" y="38" width="34" height="20" rx="9" fill="#11182d" stroke="#aeb2ff" stroke-width="2"/>
+        <circle cx="37" cy="48" r="3" fill="#72f2d0" filter="url(#botGlow)"/><circle cx="51" cy="48" r="3" fill="#72f2d0" filter="url(#botGlow)"/>
         <path d="M39 64q5 5 10 0" fill="none" stroke="#c7c6ff" stroke-width="2" stroke-linecap="round"/>
-        <path d="M44 12V6m-3 0h6" stroke="#c7c6ff" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M44 12V7" stroke="#d5d7ff" stroke-width="2.5" stroke-linecap="round"/><circle cx="44" cy="5" r="3.5" fill="#72f2d0" stroke="#d5d7ff" stroke-width="1.5"/>
+        <circle cx="19" cy="46" r="3" fill="#737bff" stroke="#d5d7ff" stroke-width="1.5"/><circle cx="69" cy="46" r="3" fill="#737bff" stroke="#d5d7ff" stroke-width="1.5"/>
+        <path d="M37 71h14" stroke="#72f2d0" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
       </svg>
     </button>
   </div>
