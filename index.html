@@ -439,7 +439,7 @@
     let draggedAt = Number.NEGATIVE_INFINITY;
     let bubbleResetTimer;
     mascot.classList.add('is-welcoming');
-    setTimeout(() => mascot.classList.remove('is-welcoming'), 3500);
+    setTimeout(() => mascot.classList.remove('is-welcoming'), 5000);
     mascotButton.addEventListener('pointerdown', e => {
       if (e.button !== undefined && e.button !== 0) return;
       const rect = mascot.getBoundingClientRect();

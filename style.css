@@ -228,14 +228,7 @@
     .mascot-wave-arm { opacity: 0; transform-box: fill-box; transform-origin: 92% 90%; transform: rotate(55deg) scale(.7); transition: opacity .16s ease, transform .2s ease; }
     .mascot:hover .mascot-wave-arm,
     .mascot-button:focus-visible .mascot-wave-arm { opacity: 1; animation: mascot-wave .95s ease-in-out both; }
-    .mascot.is-welcoming .mascot-wave-arm { opacity: 1; }
-    @media (hover: hover) {
-      .mascot.is-welcoming .mascot-wave-arm { animation: mascot-wave .95s ease-in-out both; }
-    }
-    /* Touch screens have no hover state, so let the mascot wave when the page opens. */
-    @media (hover: none) and (pointer: coarse) {
-      .mascot-wave-arm { opacity: 1; animation: mascot-wave 1s ease-in-out .35s 2; }
-    }
+    .mascot.is-welcoming .mascot-wave-arm { opacity: 1; animation: mascot-wave .95s ease-in-out .1s 2; }
     .mascot-point-arm { opacity: 0; transform-box: fill-box; transform-origin: 92% 90%; transform: translate(10px, 8px) scale(.72); transition: opacity .16s ease; }
     .mascot.is-pointing .mascot-wave-arm { opacity: 0 !important; animation: none !important; }
     .mascot.is-pointing .mascot-point-arm { opacity: 1; animation: mascot-point .32s ease-out both; }
