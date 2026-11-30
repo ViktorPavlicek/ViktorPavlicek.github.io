@@ -228,6 +228,10 @@
     .mascot-wave-arm { opacity: 0; transform-box: fill-box; transform-origin: 92% 90%; transform: rotate(55deg) scale(.7); transition: opacity .16s ease, transform .2s ease; }
     .mascot:hover .mascot-wave-arm,
     .mascot-button:focus-visible .mascot-wave-arm { opacity: 1; animation: mascot-wave .95s ease-in-out both; }
+    .mascot.is-welcoming .mascot-wave-arm { opacity: 1; }
+    @media (hover: hover) {
+      .mascot.is-welcoming .mascot-wave-arm { animation: mascot-wave .95s ease-in-out both; }
+    }
     /* Touch screens have no hover state, so let the mascot wave when the page opens. */
     @media (hover: none) and (pointer: coarse) {
       .mascot-wave-arm { opacity: 1; animation: mascot-wave 1s ease-in-out .35s 2; }
@@ -249,7 +253,8 @@
     }
     .mascot-bubble { position: absolute; z-index: 1; right: 72px; top: 5px; width: max-content; max-width: min(240px, calc(100vw - 120px)); padding: 8px 13px; border: 1px solid var(--line); border-radius: 12px 12px 3px 12px; background: var(--navy-surface); color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.2); font: 700 .9rem/1.4 var(--font-body); opacity: 0; transform: translateY(5px) scale(.95); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
     .mascot:hover .mascot-bubble,
-    .mascot:focus-within .mascot-bubble { opacity: 1; transform: translateY(0) scale(1); }
+    .mascot:focus-within .mascot-bubble,
+    .mascot.is-welcoming .mascot-bubble { opacity: 1; transform: translateY(0) scale(1); }
 
     /* TIMELINE */
     .timeline { position: relative; padding-left: 28px; margin-top: 8px; }
