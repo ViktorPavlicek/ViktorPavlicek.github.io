@@ -226,25 +226,63 @@
     .mascot-button:hover { transform: translateY(-3px) rotate(-2deg); }
     .mascot-button:active { cursor: grabbing; }
     .mascot-button:focus-visible { outline: 2px solid var(--violet-light); outline-offset: 2px; border-radius: 16px; }
-    .mascot-button svg { display: block; width: 82px; height: 98px; overflow: visible; }
-    .mascot-wave-arm { opacity: 0; transform-box: fill-box; transform-origin: 92% 90%; transform: rotate(55deg) scale(.7); transition: opacity .16s ease, transform .2s ease; }
-    .mascot:hover .mascot-wave-arm,
-    .mascot-button:focus-visible .mascot-wave-arm { opacity: 1; animation: mascot-wave .95s ease-in-out both; }
-    .mascot.is-welcoming .mascot-wave-arm { opacity: 1; animation: mascot-wave .95s ease-in-out .1s 2; }
-    .mascot-point-arm { opacity: 0; transform-box: fill-box; transform-origin: 92% 90%; transform: translate(10px, 8px) scale(.72); transition: opacity .16s ease; }
-    .mascot.is-pointing .mascot-wave-arm { opacity: 0 !important; animation: none !important; }
-    .mascot.is-pointing .mascot-point-arm { opacity: 1; animation: mascot-point .32s ease-out both; }
+    .mascot-button .mascot-art { display: block; width: 88px; height: 80px; overflow: visible; pointer-events: none; }
+    .mascot-art .mascot-arm-left,
+    .mascot-art .mascot-arm-right { transform-box: view-box; transition: transform .2s ease; }
+    .mascot-art .mascot-arm-left { transform-origin: 216px 227px; }
+    .mascot-art .mascot-arm-right { transform-origin: 340px 228px; }
+    .mascot-art .mascot-leg-left,
+    .mascot-art .mascot-leg-right { transform-box: fill-box; transform-origin: 50% 0%; }
+    .mascot.is-arriving { animation: mascot-enter 1.9s cubic-bezier(.2,.72,.24,1) both; }
+    .mascot.is-arriving .mascot-art { animation: mascot-body-bob .34s ease-in-out infinite; }
+    .mascot.is-arriving .mascot-leg-left { animation: mascot-step .38s ease-in-out infinite alternate; }
+    .mascot.is-arriving .mascot-leg-right { animation: mascot-step .38s ease-in-out -.19s infinite alternate-reverse; }
+    .mascot.is-arriving .mascot-arm-left { animation: mascot-arm-step .38s ease-in-out infinite alternate; }
+    .mascot.is-arriving .mascot-arm-right { animation: mascot-arm-step .38s ease-in-out -.19s infinite alternate-reverse; }
+    .mascot:not(.is-arriving):not(.is-pointing):not(.is-welcoming) .mascot-arm-left { animation: mascot-idle-wave 4.8s ease-in-out infinite; }
+    .mascot:hover .mascot-arm-left,
+    .mascot-button:focus-visible .mascot-arm-left { animation: mascot-wave .78s ease-in-out; }
+    .mascot.is-welcoming .mascot-arm-left { animation: mascot-wave .82s ease-in-out 1.8s 2; }
+    .mascot.is-pointing .mascot-arm-left { animation: none; }
+    .mascot.is-pointing .mascot-arm-right { animation: mascot-point .48s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes mascot-enter {
+      0% { translate: 112vw 0; opacity: 0; }
+      12% { opacity: 1; }
+      100% { translate: 0 0; opacity: 1; }
+    }
+    @keyframes mascot-body-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    @keyframes mascot-step { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+    @keyframes mascot-arm-step { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+    @keyframes mascot-idle-wave {
+      0%, 83%, 100% { transform: rotate(0); }
+      87% { transform: rotate(-22deg); }
+      91% { transform: rotate(6deg); }
+      95% { transform: rotate(-18deg); }
+    }
     @keyframes mascot-point {
-      from { opacity: 0; transform: translate(10px, 8px) scale(.72); }
-      to { opacity: 1; transform: translate(0, 0) scale(1); }
+      0% { transform: rotate(0); }
+      55% { transform: rotate(-126deg); }
+      76% { transform: rotate(-110deg); }
+      100% { transform: rotate(-116deg); }
     }
     @keyframes mascot-wave {
-      0% { opacity: 0; transform: rotate(55deg) scale(.7); }
-      20% { opacity: 1; transform: rotate(0deg) scale(1); }
-      42% { transform: rotate(18deg); }
-      62% { transform: rotate(-14deg); }
-      82% { transform: rotate(14deg); }
-      100% { opacity: 1; transform: rotate(0deg) scale(1); }
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(-24deg); }
+      50% { transform: rotate(8deg); }
+      75% { transform: rotate(-20deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mascot.is-arriving { animation: none; translate: 0 0; opacity: 1; }
+      .mascot.is-arriving .mascot-art,
+      .mascot.is-arriving .mascot-leg-left,
+      .mascot.is-arriving .mascot-leg-right,
+      .mascot.is-arriving .mascot-arm-left,
+      .mascot.is-arriving .mascot-arm-right,
+      .mascot:not(.is-arriving):not(.is-pointing):not(.is-welcoming) .mascot-arm-left,
+      .mascot:hover .mascot-arm-left,
+      .mascot.is-welcoming .mascot-arm-left,
+      .mascot.is-pointing .mascot-arm-right { animation: none; }
+      .mascot.is-pointing .mascot-arm-right { transform: rotate(-116deg); }
     }
     .mascot-bubble { position: absolute; z-index: 1; right: 72px; top: 5px; width: max-content; max-width: min(240px, calc(100vw - 120px)); padding: 8px 13px; border: 1px solid var(--line); border-radius: 12px 12px 3px 12px; background: var(--navy-surface); color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.2); font: 700 .9rem/1.4 var(--font-body); opacity: 0; transform: translateY(5px) scale(.95); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
     .mascot:hover .mascot-bubble,
