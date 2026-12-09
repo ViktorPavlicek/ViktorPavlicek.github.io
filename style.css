@@ -221,12 +221,12 @@
     .footer-grid { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; font-size: .84rem; color: var(--slate); height: 68px; }
 
     /* Draggable hello mascot */
-    .mascot { position: fixed; z-index: 50; right: 22px; bottom: 20px; width: 82px; height: 100px; color: var(--indigo); touch-action: none; user-select: none; }
+    .mascot { position: fixed; z-index: 50; right: 22px; bottom: 20px; width: 104px; height: 156px; color: var(--indigo); touch-action: none; user-select: none; }
     .mascot-button { position: absolute; inset: 0; display: grid; place-items: center; padding: 0; border: 0; background: transparent; cursor: grab; touch-action: none; filter: drop-shadow(0 6px 12px rgba(0,0,0,.22)); transition: transform .2s ease; }
     .mascot-button:hover { transform: translateY(-3px) rotate(-2deg); }
     .mascot-button:active { cursor: grabbing; }
     .mascot-button:focus-visible { outline: 2px solid var(--violet-light); outline-offset: 2px; border-radius: 16px; }
-    .mascot-button .mascot-art { display: block; width: 88px; height: 80px; overflow: visible; pointer-events: none; }
+    .mascot-button .mascot-art { display: block; width: 110px; height: 136px; overflow: visible; pointer-events: none; }
     .mascot-art .mascot-arm-left,
     .mascot-art .mascot-arm-right { transform-box: view-box; transition: transform .2s ease; }
     .mascot-art .mascot-arm-left { transform-origin: 216px 227px; }
@@ -284,7 +284,7 @@
       .mascot.is-pointing .mascot-arm-right { animation: none; }
       .mascot.is-pointing .mascot-arm-right { transform: rotate(-116deg); }
     }
-    .mascot-bubble { position: absolute; z-index: 1; right: 72px; top: 5px; width: max-content; max-width: min(240px, calc(100vw - 120px)); padding: 8px 13px; border: 1px solid var(--line); border-radius: 12px 12px 3px 12px; background: var(--navy-surface); color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.2); font: 700 .9rem/1.4 var(--font-body); opacity: 0; transform: translateY(5px) scale(.95); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
+    .mascot-bubble { position: absolute; z-index: 1; right: 92px; top: 5px; width: max-content; max-width: min(240px, calc(100vw - 140px)); padding: 8px 13px; border: 1px solid var(--line); border-radius: 12px 12px 3px 12px; background: var(--navy-surface); color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.2); font: 700 .9rem/1.4 var(--font-body); opacity: 0; transform: translateY(5px) scale(.95); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
     .mascot:hover .mascot-bubble,
     .mascot:focus-within .mascot-bubble,
     .mascot.is-welcoming .mascot-bubble { opacity: 1; transform: translateY(0) scale(1); }
